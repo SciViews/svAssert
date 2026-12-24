@@ -85,7 +85,7 @@
 </li>
       </ul>
 <div class="navbar-title">
-        <a class="navbar-brand" href="../index.html"><p class="h2">svAssert <small>v0.1.1</small></p></a>
+        <a class="navbar-brand" href="../index.html"><p class="h2">svAssert <small>v0.1.2</small></p></a>
       </div>
     </div>
 <!--/.nav-collapse -->
@@ -263,19 +263,19 @@ into play.</p>
 <span><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">my_calc4</span><span class="op">(</span><span class="st">"text"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `my_calc4()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't use argument `x` (a vector of type <span style="color: #0000BB;">&lt;character&gt;</span> and 1 element).</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Must be of type 'numeric', not 'character'</span></span>
 <span><span class="fu">my_calc4</span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `my_calc4()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't use argument `x` (a vector of type <span style="color: #0000BB;">&lt;logical&gt;</span> and 1 element).</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Must be of type 'numeric', not 'logical'</span></span>
 <span><span class="fu">my_calc4</span><span class="op">(</span><span class="op">-</span><span class="fl">5</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `my_calc4()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't use argument `x` (a vector of type <span style="color: #0000BB;">&lt;integer&gt;</span> and 11 elements).</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Element 1 is not &gt;= 0</span></span>
 <span><span class="fu">my_calc4</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="cn">NA</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `my_calc4()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't use argument `x` (a vector of type <span style="color: #0000BB;">&lt;double&gt;</span> and 3 elements).</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Contains missing values (element 2)</span></span></code></pre></div>
 <p>Now we got a little bit more information in the error messages.
@@ -352,18 +352,18 @@ Here is how you could use it in <code>my_calc6()</code>:</p>
 <span><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">my_calc6</span><span class="op">(</span><span class="st">"text"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `stopifnot_()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; `is.numeric(x)` is not <span style="color: #0000BB;">"TRUE"</span></span></span>
 <span><span class="fu">my_calc6</span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `stopifnot_()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; `is.numeric(x)` is not <span style="color: #0000BB;">"TRUE"</span></span></span>
 <span><span class="fu">my_calc6</span><span class="op">(</span><span class="op">-</span><span class="fl">5</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `stopifnot_()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Invalid `mod` parameter in `stop_less_than()`: <span style="color: #0000BB;">"!any"</span>.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Allowed values are '', 'any', and 'all'.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> This is an internal error, please report it to the package authors.</span></span>
 <span><span class="fu">my_calc6</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="cn">NA</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `stopifnot_()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; `!anyNA(x)` is not <span style="color: #0000BB;">"TRUE"</span></span></span></code></pre></div>
 </div>
 <div class="section level3">
@@ -387,12 +387,12 @@ inputs are correct. Let’s compare our different versions of
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 6</span></span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;bch:expr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:byt&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference  379.98ns 420.14ns  2<span style="text-decoration: underline;">132</span>165.        0B      0  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop    701.05ns 821.08ns  1<span style="text-decoration: underline;">124</span>974.        0B      0  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot    2.14µs   2.81µs   <span style="text-decoration: underline;">318</span>462.        0B     63.7</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert     1.61µs   2.01µs   <span style="text-decoration: underline;">465</span>317.        0B     46.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate    2.24µs   2.96µs   <span style="text-decoration: underline;">309</span>227.        0B     30.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_   1.94µs   2.61µs   <span style="text-decoration: underline;">357</span>695.        0B     35.8</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference  283.94ns 306.99ns  2<span style="text-decoration: underline;">388</span>627.        0B      0  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop       556ns 701.05ns  1<span style="text-decoration: underline;">165</span>467.        0B      0  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot    2.03µs   2.85µs   <span style="text-decoration: underline;">320</span>041.        0B     64.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert     1.57µs   2.06µs   <span style="text-decoration: underline;">444</span>530.        0B     44.5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate    2.19µs    2.9µs   <span style="text-decoration: underline;">322</span>178.        0B     32.2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_   1.84µs   2.29µs   <span style="text-decoration: underline;">406</span>807.        0B     40.7</span></span></code></pre></div>
 <p>Minimum impact is here with <code>if (...) stop(...)</code>,
 providing you only use quick primitive functions like
 <code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">is.numeric()</a></code> / <code><a href="https://rdrr.io/r/base/NA.html" class="external-link">anyNA()</a></code>, or simple comparisons
@@ -416,12 +416,12 @@ no memory impact.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 6</span></span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;bch:expr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:byt&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference     246µs    472µs     <span style="text-decoration: underline;">2</span>194.   781.3KB     22.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop       393µs    752µs     <span style="text-decoration: underline;">1</span>461.    1.15MB     45.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot     405µs    761µs     <span style="text-decoration: underline;">1</span>430.    1.15MB     44.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert      287µs    541µs     <span style="text-decoration: underline;">1</span>924.   781.3KB     19.4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate     286µs    536µs     <span style="text-decoration: underline;">2</span>005.   781.3KB     40.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_    404µs    754µs     <span style="text-decoration: underline;">1</span>456.    1.15MB     45.0</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference     284µs    523µs     <span style="text-decoration: underline;">1</span>986.   781.3KB     20.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop       516µs    855µs     <span style="text-decoration: underline;">1</span>267.    1.15MB     39.2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot     509µs    839µs     <span style="text-decoration: underline;">1</span>275.    1.15MB     39.4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert      386µs    620µs     <span style="text-decoration: underline;">1</span>643.   781.3KB     16.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate     381µs    614µs     <span style="text-decoration: underline;">1</span>722.   781.3KB     35.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_    507µs    828µs     <span style="text-decoration: underline;">1</span>295.    1.15MB     40.1</span></span></code></pre></div>
 <p>The results are quite different. Now, both {svAssert} and {checkmate}
 are clearly better, both in term of speed and in memory use (still
 negligible). <code>if (...) stop(...)</code> and
@@ -466,12 +466,12 @@ now):</p>
 <!-- GitHub CI that renders the {pkgdown} version is not able to translate messages, so, we fake its results here... but it should work in your R session. -->
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">my_calc4</span><span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `my_calc4()`:</span></span></span>
+<pre><code><span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Argument `x` inapproprié (a vector of type <span style="color: #0000BB;">&lt;logical&gt;</span> and 1 element}).</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Doit être de type <span style="color: #0000BB;">&lt;numeric&gt;</span>, et non <span style="color: #0000BB;">&lt;logical&gt;</span>.</span></span></code></pre>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">my_calc4</span><span class="op">(</span><span class="op">-</span><span class="fl">5</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `my_calc4()`:</span></span></span>
+<pre><code><span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `with_handlers()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Argument `x` inapproprié (a vector of type <span style="color: #0000BB;">&lt;integer&gt;</span> and 11</span></span>
 <span><span class="co">#&gt;   elements}).</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> L'élément 1 n'est pas &gt;= 0</span></span></code></pre>
