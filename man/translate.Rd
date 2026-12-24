@@ -48,7 +48,7 @@ before looking for message translation. \code{TRUE} by default.}
 \item{format}{Logical, indicating whether to format the translated message
 with \code{format_inline_()}. Default is \code{TRUE}.}
 
-\item{...}{Messages passed to \code{\link[=format_inline]{format_inline()}}.}
+\item{...}{Messages passed to \code{\link[cli:format_inline]{cli::format_inline()}}.}
 
 \item{.envir}{The environment in which to evaluate expressions in \code{...}.}
 

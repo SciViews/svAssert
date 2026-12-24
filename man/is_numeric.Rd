@@ -86,7 +86,7 @@ message.
 \description{
 Vectors of storage type \strong{integer} and \strong{double} count as \strong{numeric}, c.f.
 \code{\link[=is.numeric]{is.numeric()}}. To explicitly assert for integer or double vectors, see
-\code{\link[=is_integer]{is_integer()}}, \code{\link[=is_integerish]{is_integerish()}} or \code{\link[=is_double]{is_double()}}.
+\code{\link[rlang:type-predicates]{rlang::is_integer()}}, \code{\link[rlang:is_integerish]{rlang::is_integerish()}} or \code{\link[rlang:type-predicates]{rlang::is_double()}}.
 }
 \examples{
 is_numeric(1.2) # Better using is_num() in this simple case

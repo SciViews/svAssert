@@ -29,7 +29,7 @@ URL: https://github.com/SciViews/svAssert, https://www.sciviews.org/svAssert/,
   https://sciviews.r-universe.dev/svAssert
 BugReports: https://github.com/SciViews/svAssert/issues
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+RoxygenNote: 7.3.3
 VignetteBuilder: knitr
 Encoding: UTF-8
 Language: en-US
