@@ -154,17 +154,46 @@
 #'   test3(y)
 #' }
 #' test4(1:4) |> try()
+#'
+#' # Using withCallingHandlers() to catch and rework errors, stop_() correctly
+#' # identify the relevant function call
+#' test5 <- function(y) {
+#'   withCallingHandlers(log(y), error = function(e) {
+#'     # Can inspect and/or change e$message here...
+#'     stop(e$message)
+#'   })
+#' }
+#' test5("a") |> try()
+#'
+#' # Of course, .__top_call__. also works here:
+#' test6 <- function(y) test5(y)
+#' test6("a") |> try()
+#'
+#' # or:
+#' test6 <- function(y) {
+#'   .__top_call__. <- TRUE
+#'   test5(y)
+#' }
+#' test6("a") |> try()
+#'
 #' rm(stop)
 stop_ <- function(..., domain = NULL, class = error_class(call,
     class_id = class_id), class_id = .op$class_id, call = NULL,
     parent = NULL, .inherit = TRUE, .internal = FALSE, .file = NULL,
-    .envir = parent.frame(), .frame = .envir, .trace_bottom = NULL,
+    .envir = parent.frame(), .frame = NULL, .trace_bottom = NULL,
     .last_call = sys.call(-1L)) {
 
   par. <- get0('par.', envir = parent.frame(), inherits = FALSE)
   call <- call %||% par.$call %||% stop_top_call(2L)
+  chpos <- attr(call, "withCallingHandlers")
+  .frame <- .frame %||% par.$.frame %||% call
+  .trace_bottom <- .trace_bottom %||% par.$.trace_bottom %||%
+    if (is.null(chpos)) .envir else sys.frame(chpos)
   class_id <- class_id %||% par.$class_id %||% .op$class_id
   class <- class %||% error_class(call = call, class_id = class_id)
+  # We must provide call as an expression instead of an environment to have
+  # .frame and .trace_bottom working properly in rlang::abort()
+  call <- call_expr(call)
 
   to_translate <- unlist(list(...)) # ... as a flat list, preserving names
   to_translate <- c(par.$msg, to_translate, par.$footer)
@@ -187,18 +216,7 @@ stop_ <- function(..., domain = NULL, class = error_class(call,
       message <- c(message, message_data_dot)
   }
 
-  # Equivalent to cli::cli_abort, but catching errors in message formatting
-  #message_formatted <- try(vapply(message, FUN = format_inline,
-  #  FUN.VALUE = character(1), USE.NAMES = TRUE, .envir = .envir), silent = TRUE)
-  #if (inherits(message_formatted, "try-error")) {
-  #  warning(
-  #    "Formatting of the error message failed, using unformatted messages.",
-  #    "\n", message_formatted, call. = FALSE)
-  #  class <- "cli_format_error" # Special class superseding the one provided
-  #  message_formatted <- message
-  #  .internal = TRUE
-  #}
-  # TODO: manage translated vs non translated for and and or!
+  # TODO: manage translated vs non translated for 'and' and 'or'!
   message_formatted <- vapply(message, FUN = format_inline_,
     FUN.VALUE = character(1), USE.NAMES = TRUE, .envir = .envir)
 
@@ -354,21 +372,42 @@ stop_ <- function(..., domain = NULL, class = error_class(call,
 #' @export
 #' @param nframe The number of frames to go up the call stack to start finding
 #'   the top call (as soon as `.__to_call__.` is found in the environment,
-#'   look in its parent frame).
+#'   look in its parent frame). In case withCallingHandlers() is detected on the
+#'   call stack, jump there in the call stack first to avoid reporting from
+#'   the separate error handler environment. In this case, the
+#'   `withCallingHandlers` attribute is set to its position in the call stack
 #' @returns
 #' `stop_top_call()` returns the top call to be used for stop condition messages
 #' (to be used as `call` argument of `stop_()`).
 #' call for stop condition messages.
 stop_top_call <- function(nframe = 1L) {
-  env <- call <- parent.frame(nframe)
-  max_frames <- sys.nframe()
-  if (max_frames > nframe) {
-    for (i in (nframe + 1):max_frames) {
+  calls <- sys.calls()
+  ch <- Position(function(call) {
+      is.symbol(call[[1L]]) && call[[1L]] == "withCallingHandlers"
+    }, calls, right = TRUE)
+  # TODO: this does not work yet as expected!!!
+  if (!is.na(ch)) {# withCallingHandlers() found
+    env <- call <- sys.frame(ch - nframe + 1L)
+    for (i in (ch - nframe):1) {# Counted in the other direction than parent.frame()
       call <- env
-      env <- parent.frame(i)
+      env <- sys.frame(i)
       if (is.null(env$`.__top_call__.`))
         if (!isFALSE(call$`.__top_call__.`))
           break
+    }
+    # Also keep the position of withCallingHandlers() in the call stack
+    attr(call, "withCallingHandlers") <- ch
+  } else {# Regular search
+    env <- call <- parent.frame(nframe)
+    max_frames <- sys.nframe()
+    if (max_frames > nframe) {
+      for (i in (nframe + 1):max_frames) {
+        call <- env
+        env <- parent.frame(i)
+        if (is.null(env$`.__top_call__.`))
+          if (!isFALSE(call$`.__top_call__.`))
+            break
+      }
     }
   }
   call
@@ -393,6 +432,23 @@ error_class <- function(call = parent.frame(), class_id = NULL) {
     class_error <- "svAssert_error"
 
   class_error
+}
+
+#' @rdname stop_
+#' @export
+#' @returns
+#' `call_expr()` returns the expression associated with the call if call is an
+#'   environment.
+call_expr <- function(call = parent.frame()) {
+  if (is.call(call))
+    return(call)
+  # Get frame number corresponding to this environment
+  idx <- which(vapply(sys.frames(), identical, logical(1), call))
+  if (length(idx)) {
+    sys.call(idx)
+  } else {
+    call
+  }
 }
 
 #' @rdname stop_

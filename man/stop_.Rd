@@ -4,6 +4,7 @@
 \alias{stop_}
 \alias{stop_top_call}
 \alias{error_class}
+\alias{call_expr}
 \alias{object_info}
 \alias{lbl}
 \title{Enhanced stop}
@@ -19,7 +20,7 @@ stop_(
   .internal = FALSE,
   .file = NULL,
   .envir = parent.frame(),
-  .frame = .envir,
+  .frame = NULL,
   .trace_bottom = NULL,
   .last_call = sys.call(-1L)
 )
@@ -27,6 +28,8 @@ stop_(
 stop_top_call(nframe = 1L)
 
 error_class(call = parent.frame(), class_id = NULL)
+
+call_expr(call = parent.frame())
 
 object_info(x)
 
@@ -88,7 +91,10 @@ information is added to the error message, except if \code{.last_call} is \code{
 
 \item{nframe}{The number of frames to go up the call stack to start finding
 the top call (as soon as \code{.__to_call__.} is found in the environment,
-look in its parent frame).}
+look in its parent frame). In case withCallingHandlers() is detected on the
+call stack, jump there in the call stack first to avoid reporting from
+the separate error handler environment. In this case, the
+\code{withCallingHandlers} attribute is set to its position in the call stack}
 
 \item{x}{An R object to describe.}
 
@@ -108,6 +114,9 @@ call for stop condition messages.
 
 \code{error_class()} returns a character string with the error class name computed
 for \code{stop_()}, that is, "fun_id_error", or "svAssert_error", by default.
+
+\code{call_expr()} returns the expression associated with the call if call is an
+environment.
 
 \code{object_info()} returns a character string describing the R object provided.
 
@@ -218,6 +227,28 @@ test4 <- function(y) {
   test3(y)
 }
 test4(1:4) |> try()
+
+# Using withCallingHandlers() to catch and rework errors, stop_() correctly
+# identify the relevant function call
+test5 <- function(y) {
+  withCallingHandlers(log(y), error = function(e) {
+    # Can inspect and/or change e$message here...
+    stop(e$message)
+  })
+}
+test5("a") |> try()
+
+# Of course, .__top_call__. also works here:
+test6 <- function(y) test5(y)
+test6("a") |> try()
+
+# or:
+test6 <- function(y) {
+  .__top_call__. <- TRUE
+  test5(y)
+}
+test6("a") |> try()
+
 rm(stop)
 }
 \seealso{
