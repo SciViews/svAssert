@@ -76,7 +76,12 @@
 <div id="svassert-to-do-list" class="section level1">
 
 <ul><li><p>Translation of all stop reporting. Still missing translation of “Error:” and “Error in” (but currently, requires to reimplement a part of how rlang treats errors, see commented code in <code><a href="reference/stop_.html">stop_()</a></code>)</p></li>
+<li><p>In RStudio, translated warnings are not correctly formatted in the Console (probably related to previous item).</p></li>
 <li><p>More variants (matrix, array, factor/ordered, Date, POSIXct, …) with short but informative description in <code><a href="reference/stop_.html">object_info()</a></code> (stop_.R)</p></li>
+<li><p>Work to do in svAssert-internal.R</p></li>
+<li><p>Better error class than just ’stopifnot__error’ in <code><a href="reference/stopifnot_.html">stopifnot_()</a></code>.</p></li>
+<li><p>Rework the mechanism to get correct <code>.trace_bottom</code> in <code><a href="reference/stop_.html">stop_top_call()</a></code> for <code>stop_if_not_()</code> errors.</p></li>
+<li><p>Replacement of ‘and’ and ‘or’ is done in two places (<code><a href="reference/stop_.html">stop_()</a></code> and <code><a href="reference/translate.html">format_inline_()</a></code> in translate.R). This should be done in one place only, probably in the second one).</p></li>
 </ul></div>
 
   </div>
