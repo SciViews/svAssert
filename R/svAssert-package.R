@@ -9,6 +9,7 @@
 #'
 #' - [stop_()] enhanced stop
 #' - [is_numeric()]/[stop_is_numeric()]: assertion on numeric vectors
+#' - [stopifnot_()] : enhanced `stopifnot()` for quick assertions.
 
 #' @keywords internal
 "_PACKAGE"

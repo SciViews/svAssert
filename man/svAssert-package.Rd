@@ -16,6 +16,7 @@ other conditions (defensive programming). It also provides an enhanced
 \itemize{
 \item \code{\link[=stop_]{stop_()}} enhanced stop
 \item \code{\link[=is_numeric]{is_numeric()}}/\code{\link[=stop_is_numeric]{stop_is_numeric()}}: assertion on numeric vectors
+\item \code{\link[=stopifnot_]{stopifnot_()}} : enhanced \code{stopifnot()} for quick assertions.
 }
 }
 

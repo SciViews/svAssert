@@ -63,8 +63,14 @@
 # Get a message that was set by our is_xxx() functions in checkmate
 .checkmate_message <- function() {
   msg <- getNamespace('checkmate')$checkmate$message
-  if (!is.null(msg))
-    msg <- translate(msg, get('checkmate_msgs'))
+  if (!is.null(msg)) {
+    msgt <- try(translate(msg, get('checkmate_msgs')), silent = TRUE)
+    if (inherits(msgt, "try-error")) {
+      warning("Error while translating the checkmate message: ", msgt)
+    } else {
+      msg <- msgt
+    }
+  }
   msg
 }
 

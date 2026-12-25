@@ -39,13 +39,14 @@ translate <- function(msg, dictionary, domain = "R-svAssert", trim = TRUE,
 
   found <- 0
   for (i in matching) {
-    if (grepl(rexs[i], msg)) {
+    if (grepl(rexs[i], msg, perl = TRUE)) {
       found <- i
       break
     }
   }
   if (!found) # No match found, just return the original message
     return(msg)
+
   # Translate message
   tr <- gettext(msgs[found], domain = domain, trim = trim)
   if (tr == msgs[found]) { # No translation, just return the original message
@@ -55,7 +56,8 @@ translate <- function(msg, dictionary, domain = "R-svAssert", trim = TRUE,
   }
 
   # Extract variables
-  numvars <- sum(gregexpr("(", rexs[i], msg, fixed = TRUE)[[1]] > 0)
+  numvars <- length(attr(gregexpr(rexs[found], msg, perl = TRUE)[[1]],
+    "capture.start"))
   if (numvars == 0) { # No variables, just return the translated string
     if (isTRUE(format))
       tr <- format_inline_(tr, post_translate = TRUE, ...)
@@ -66,7 +68,8 @@ translate <- function(msg, dictionary, domain = "R-svAssert", trim = TRUE,
     return(tr)
   }
   # Extract variables
-  strs <- sub(rexs[found], paste0("\\", 1:numvars, collapse = "&&&"), msg)
+  strs <- sub(rexs[found], paste0("\\", 1:numvars, collapse = "&&&"), msg,
+    perl = TRUE)
   # Separate strings
   vars <- as.list(strsplit(strs, "&&&", fixed = TRUE)[[1]])
   # Try to convert into a number
@@ -74,7 +77,12 @@ translate <- function(msg, dictionary, domain = "R-svAssert", trim = TRUE,
     val <- suppressWarnings(as.numeric(x))
     if (is.na(val)) x else val
   })
-  msg <- do.call(sprintf, c(list(tr), vars))
+  msgt <- try(do.call(sprintf, c(list(tr), vars)), silent = TRUE)
+  if (inherits(msg, "try-error")) {
+    warning("Error while translating a checkmate message: ", msgt)
+  } else {
+    msg <- msgt
+  }
 
   # Is there a finalizer?
   finalizer <- attr(dictionary, "finalizer")
@@ -120,8 +128,8 @@ format_inline_ <- function(..., .envir = parent.frame(), collapse = TRUE,
     msg <- paste0(..., collapse = if (isTRUE(collapse)) "\n" else NULL)
   } else if (isTRUE(post_translate)) {
     # Translate ", and " and ", or "
-    msg <- gsub(", and ", gettext(", and "), msg, fixed = TRUE)
-    msg <- gsub(", or ", gettext(", or "), msg, fixed = TRUE)
+    msg <- gsub(", and ", paste0(gettext(", and"), " "), msg, fixed = TRUE)
+    msg <- gsub(", or ", paste0(gettext(", or"), " "), msg, fixed = TRUE)
   }
 
   msg

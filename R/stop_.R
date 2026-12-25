@@ -403,7 +403,10 @@ stop_ <- function(..., domain = NULL, class = error_class(call,
 stop_top_call <- function(nframe = 1L) {
   calls <- sys.calls()
   ch <- Position(function(call) {
-      is.symbol(call[[1L]]) && call[[1L]] == "withCallingHandlers"
+      is.symbol(call[[1L]]) && deparse(call[[1L]]) %in%
+      # TODO: this is temporary code to get better trace of stopifnot_() errors
+      # should be reworked!
+      c("withCallingHandlers", "get_stop_fun")
     }, calls, right = TRUE)
   # TODO: this does not work yet as expected!!!
   if (!is.na(ch)) {# withCallingHandlers() found

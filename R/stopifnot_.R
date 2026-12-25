@@ -30,6 +30,8 @@
 #' stopifnot_(is.character(letters), length(letters) == 1) |> try()
 #' stopifnot_(all.equal(pi, 3.141593), 2 < 2, (1:10 < 12), "a" < "b") |> try()
 stopifnot_ <- function(...) {
+  .__top_call__. <- FALSE
+
   # Code adapted from base::stopifnot() v.4.4.3
   Dparse <- function(call, cutoff = 60L) {
     ch <- deparse(call, width.cutoff = cutoff)
@@ -52,7 +54,12 @@ stopifnot_ <- function(...) {
 
         # More translations (Mean absolute|relative|scaled difference:)
         if (is.character(r))
-          r <- translate(r, get('general_msgs'))
+          rt <- try(translate(r, get('general_msgs')), silent = TRUE)
+        if (inherits(rt, "try-error")) {
+          warning("Message translation error: ", rt)
+        } else {
+          r <- rt
+        }
 
         # Run stop_xxx() function, if found
         if (.op$verbose) message(sprintf("Running `%s`...", Dparse(cl.i)))
@@ -118,9 +125,13 @@ stopifnot_ <- function(...) {
 #' # Contrived and weird example: it got simplified for mod
 #' get_stop_fun(all(any(!!all(!anyNA(x)))), call_it = FALSE) # mod == "!any"
 #' # Call the stop function (if it exists) to raise the error
-#' get_stop_fun(is.numeric(letters) && length(letters) > 0L) |> try()
+#' get_stop_fun(is_numeric(letters)) |> try()
+#' # Here, the function does not exists -> generic error message is raised
+#' get_stop_fun(is.numeric(letters)) |> try()
 get_stop_fun <- function(x = NULL, expr = substitute(x), par. = list(),
     call_it = TRUE, force_stop = TRUE) {
+
+  .__top_call__. <- FALSE
 
   # In case wrong par., ignore it with a warning (critical code, no stop here!)
   if (!is.list(par.)) {
@@ -254,6 +265,8 @@ get_stop_fun <- function(x = NULL, expr = substitute(x), par. = list(),
 #' # sentence in your error message when the expression always returns a single
 #' # logical value, because in this case "any" or "all" have no effect.
 #' stop_length_one <- function(x, ..., par. = list()) {
+#'   .__top_call__. <- FALSE
+#'
 #'   arg <- lbl(.op$arg %||% par.$arg %||% substitute(x))
 #'
 #'   # length(x) == 1 always returns a single logical, can use mod_not() here
@@ -291,9 +304,9 @@ mod_content <- function(x, expr) {
   if (is.call(expr)) {
     msg <- switch(as.character(expr[[1]]),
       length = gettext("length of {.code {expr[[2]]}}"),
-      nrow =,
+      nrow = ,
       NROW = gettext("number of rows of {.code {expr[[2]]}}"),
-      ncol =,
+      ncol = ,
       NCOL = gettext("number of columns of {.code {expr[[2]]}}"),
       "{.code {expr}}"
     )

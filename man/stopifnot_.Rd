@@ -100,12 +100,16 @@ get_stop_fun(all(!c(TRUE, FALSE, NA)), call_it = FALSE) # mod == "!any"
 # Contrived and weird example: it got simplified for mod
 get_stop_fun(all(any(!!all(!anyNA(x)))), call_it = FALSE) # mod == "!any"
 # Call the stop function (if it exists) to raise the error
-get_stop_fun(is.numeric(letters) && length(letters) > 0L) |> try()
+get_stop_fun(is_numeric(letters)) |> try()
+# Here, the function does not exists -> generic error message is raised
+get_stop_fun(is.numeric(letters)) |> try()
 
 # mod_not() can be used exclusively to build either a positive, or a negative
 # sentence in your error message when the expression always returns a single
 # logical value, because in this case "any" or "all" have no effect.
 stop_length_one <- function(x, ..., par. = list()) {
+  .__top_call__. <- FALSE
+
   arg <- lbl(.op$arg \%||\% par.$arg \%||\% substitute(x))
 
   # length(x) == 1 always returns a single logical, can use mod_not() here
