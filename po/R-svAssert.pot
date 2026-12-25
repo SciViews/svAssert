@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: svAssert 0.1.0\n"
-"POT-Creation-Date: 2026-01-04 11:39\n"
+"Project-Id-Version: svAssert 0.1.2\n"
+"POT-Creation-Date: 2026-12-25 12:56\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -275,6 +275,12 @@ msgstr ""
 msgid "Mean relative difference: %g"
 msgstr ""
 
+msgid ", and"
+msgstr ""
+
+msgid ", or"
+msgstr ""
+
 msgid "This is an internal error, please report it to the package authors."
 msgstr ""
 
@@ -431,13 +437,10 @@ msgstr ""
 msgid "Did you mean {.code %s(%s)} instead of {.code %s %s %s}?"
 msgstr ""
 
+msgid "'n' must be a positive integer"
+msgstr ""
+
 msgid "Cannot format error message (signal it to package authors):"
-msgstr ""
-
-msgid ", and"
-msgstr ""
-
-msgid ", or"
 msgstr ""
 
 msgid "(or {.code NULL})"

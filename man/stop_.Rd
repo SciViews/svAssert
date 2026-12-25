@@ -22,7 +22,8 @@ stop_(
   .envir = parent.frame(),
   .frame = NULL,
   .trace_bottom = NULL,
-  .last_call = sys.call(-1L)
+  .last_call = sys.call(-1L),
+  .translate_and_or = TRUE
 )
 
 stop_top_call(nframe = 1L)
@@ -88,6 +89,9 @@ when a first argument with dot \code{(.)} (e.g., \code{data = (.)}) was automati
 injected in the call (so-called "data-dot mechanism). In this case, extra
 information is added to the error message, except if \code{.last_call} is \code{NULL}
 (use it to suppress these extra messages).}
+
+\item{.translate_and_or}{Logical, whether to translate the "and" and "or"
+conjunctions used by inline markup of \code{\link[cli:cli_abort]{cli::cli_abort()}}.}
 
 \item{nframe}{The number of frames to go up the call stack to start finding
 the top call (as soon as \code{.__to_call__.} is found in the environment,
@@ -228,6 +232,13 @@ test4 <- function(y) {
 }
 test4(1:4) |> try()
 
+# Etc.
+test4b <- function(y) {
+  .__top_call__. <- TRUE
+  test4(y)
+}
+test4b(1:4) |> try()
+
 # Using withCallingHandlers() to catch and rework errors, stop_() correctly
 # identify the relevant function call
 test5 <- function(y) {
@@ -248,6 +259,12 @@ test6 <- function(y) {
   test5(y)
 }
 test6("a") |> try()
+
+test6b <- function(y) {
+  .__top_call__. <- TRUE
+  test6(y)
+}
+test6b("a") |> try()
 
 rm(stop)
 }

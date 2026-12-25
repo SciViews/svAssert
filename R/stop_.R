@@ -77,6 +77,8 @@
 #'   injected in the call (so-called "data-dot mechanism). In this case, extra
 #'   information is added to the error message, except if `.last_call` is `NULL`
 #'   (use it to suppress these extra messages).
+#' @param .translate_and_or Logical, whether to translate the "and" and "or"
+#'   conjunctions used by inline markup of [cli::cli_abort()].
 #'
 #' @returns `stop_()` is invoked for its side-effects, to stop execution of the
 #'   current code.
@@ -155,6 +157,13 @@
 #' }
 #' test4(1:4) |> try()
 #'
+#' # Etc.
+#' test4b <- function(y) {
+#'   .__top_call__. <- TRUE
+#'   test4(y)
+#' }
+#' test4b(1:4) |> try()
+#'
 #' # Using withCallingHandlers() to catch and rework errors, stop_() correctly
 #' # identify the relevant function call
 #' test5 <- function(y) {
@@ -176,12 +185,18 @@
 #' }
 #' test6("a") |> try()
 #'
+#' test6b <- function(y) {
+#'   .__top_call__. <- TRUE
+#'   test6(y)
+#' }
+#' test6b("a") |> try()
+#'
 #' rm(stop)
 stop_ <- function(..., domain = NULL, class = error_class(call,
     class_id = class_id), class_id = .op$class_id, call = NULL,
     parent = NULL, .inherit = TRUE, .internal = FALSE, .file = NULL,
     .envir = parent.frame(), .frame = NULL, .trace_bottom = NULL,
-    .last_call = sys.call(-1L)) {
+    .last_call = sys.call(-1L), .translate_and_or = TRUE) {
 
   par. <- get0('par.', envir = parent.frame(), inherits = FALSE)
   call <- call %||% par.$call %||% stop_top_call(2L)
@@ -216,9 +231,14 @@ stop_ <- function(..., domain = NULL, class = error_class(call,
       message <- c(message, message_data_dot)
   }
 
-  # TODO: manage translated vs non translated for 'and' and 'or'!
   message_formatted <- vapply(message, FUN = format_inline_,
     FUN.VALUE = character(1), USE.NAMES = TRUE, .envir = .envir)
+  if (isTRUE(.translate_and_or)) {# Translate "and" and "or" conjunctions
+    message_formatted <- gsub(", and ", paste0(gettext(", and"), " "),
+      message_formatted, fixed = TRUE)
+    message_formatted <- gsub(", or ", paste0(gettext(", or"), " "),
+      message_formatted, fixed = TRUE)
+  }
 
   # Message for the internal error (same one as in abort(), but translatable)
   if (isTRUE(.internal))
@@ -388,15 +408,16 @@ stop_top_call <- function(nframe = 1L) {
   # TODO: this does not work yet as expected!!!
   if (!is.na(ch)) {# withCallingHandlers() found
     env <- call <- sys.frame(ch - nframe + 1L)
-    for (i in (ch - nframe):1) {# Counted in the other direction than parent.frame()
+    for (i in (ch - nframe):0) {# Counted in the other direction than parent.frame()
       call <- env
-      env <- sys.frame(i)
+      if (i == 0L) env <- .GlobalEnv else env <- sys.frame(i)
       if (is.null(env$`.__top_call__.`))
         if (!isFALSE(call$`.__top_call__.`))
           break
     }
     # Also keep the position of withCallingHandlers() in the call stack
     attr(call, "withCallingHandlers") <- ch
+
   } else {# Regular search
     env <- call <- parent.frame(nframe)
     max_frames <- sys.nframe()
