@@ -76,7 +76,8 @@
 
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.1.2" id="svassert-012">svAssert 0.1.2<a class="anchor" aria-label="anchor" href="#svassert-012"></a></h2>
-<ul><li>Better handling for <code>.frame</code> and <code>.trace_bottom</code> arguments in <code><a href="../reference/stop_.html">stop_()</a></code>. <code><a href="../reference/stop_.html">call_expr()</a></code> added to get the expression associated with a call, which is mandatory for proper handling of <code>.frame</code> and <code>.trace_bottom</code> arguments in <code><a href="https://rlang.r-lib.org/reference/abort.html" class="external-link">rlang::abort()</a></code> called by <code><a href="../reference/stop_.html">stop_()</a></code>.</li>
+<ul><li><p>Better handling for <code>.frame</code> and <code>.trace_bottom</code> arguments in <code><a href="../reference/stop_.html">stop_()</a></code>. <code><a href="../reference/stop_.html">call_expr()</a></code> added to get the expression associated with a call, which is mandatory for proper handling of <code>.frame</code> and <code>.trace_bottom</code> arguments in <code><a href="https://rlang.r-lib.org/reference/abort.html" class="external-link">rlang::abort()</a></code> called by <code><a href="../reference/stop_.html">stop_()</a></code>. Also properly handles <code>withCallingHandlers(error = ...)</code> for more control on errors (and warnings).</p></li>
+<li><p>New <code>.translate_and_or</code> argument in <code><a href="../reference/stop_.html">stop_()</a></code> to control translation of “and” and “or” in error messages. Default is <code>TRUE</code>, but can be set to <code>FALSE</code> for untranslated messages.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.1.1" id="svassert-011">svAssert 0.1.1<a class="anchor" aria-label="anchor" href="#svassert-011"></a></h2>

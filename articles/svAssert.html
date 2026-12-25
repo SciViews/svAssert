@@ -106,7 +106,7 @@ Messages</h1>
                         <h4 data-toc-skip class="author">Philippe
 Grosjean</h4>
             
-            <h4 data-toc-skip class="date">2026-12-24</h4>
+            <h4 data-toc-skip class="date">2026-12-25</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/SciViews/svAssert/blob/main/vignettes/svAssert.Rmd" class="external-link"><code>vignettes/svAssert.Rmd</code></a></small>
       <div class="hidden name"><code>svAssert.Rmd</code></div>
@@ -387,12 +387,12 @@ inputs are correct. Let’s compare our different versions of
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 6</span></span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;bch:expr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:byt&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference  283.94ns 306.99ns  2<span style="text-decoration: underline;">388</span>627.        0B      0  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop       556ns 701.05ns  1<span style="text-decoration: underline;">165</span>467.        0B      0  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot    2.03µs   2.85µs   <span style="text-decoration: underline;">320</span>041.        0B     64.0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert     1.57µs   2.06µs   <span style="text-decoration: underline;">444</span>530.        0B     44.5</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate    2.19µs    2.9µs   <span style="text-decoration: underline;">322</span>178.        0B     32.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_   1.84µs   2.29µs   <span style="text-decoration: underline;">406</span>807.        0B     40.7</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference  431.09ns 491.04ns  1<span style="text-decoration: underline;">720</span>157.        0B      0  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop    862.05ns   1.09µs   <span style="text-decoration: underline;">828</span>350.        0B      0  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot    2.77µs   3.56µs   <span style="text-decoration: underline;">262</span>940.        0B     52.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert     2.16µs    2.6µs   <span style="text-decoration: underline;">361</span>604.        0B     36.2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate    2.98µs   3.77µs   <span style="text-decoration: underline;">249</span>855.        0B     25.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_   2.55µs   3.25µs   <span style="text-decoration: underline;">291</span>378.        0B     29.1</span></span></code></pre></div>
 <p>Minimum impact is here with <code>if (...) stop(...)</code>,
 providing you only use quick primitive functions like
 <code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">is.numeric()</a></code> / <code><a href="https://rdrr.io/r/base/NA.html" class="external-link">anyNA()</a></code>, or simple comparisons
@@ -416,12 +416,12 @@ no memory impact.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 6</span></span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc `gc/sec`</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;bch:expr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:byt&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference     284µs    523µs     <span style="text-decoration: underline;">1</span>986.   781.3KB     20.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop       516µs    855µs     <span style="text-decoration: underline;">1</span>267.    1.15MB     39.2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot     509µs    839µs     <span style="text-decoration: underline;">1</span>275.    1.15MB     39.4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert      386µs    620µs     <span style="text-decoration: underline;">1</span>643.   781.3KB     16.6</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate     381µs    614µs     <span style="text-decoration: underline;">1</span>722.   781.3KB     35.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_    507µs    828µs     <span style="text-decoration: underline;">1</span>295.    1.15MB     40.1</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> reference     330µs    584µs     <span style="text-decoration: underline;">1</span>775.   781.3KB     17.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> if_stop       541µs    913µs     <span style="text-decoration: underline;">1</span>181.    1.15MB     36.5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stopifnot     546µs    923µs     <span style="text-decoration: underline;">1</span>166.    1.15MB     36.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> svAssert      417µs    670µs     <span style="text-decoration: underline;">1</span>545.   781.3KB     15.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> checkmate     419µs    672µs     <span style="text-decoration: underline;">1</span>585.   781.3KB     32.4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> stopifnot_    547µs    920µs     <span style="text-decoration: underline;">1</span>175.    1.15MB     36.3</span></span></code></pre></div>
 <p>The results are quite different. Now, both {svAssert} and {checkmate}
 are clearly better, both in term of speed and in memory use (still
 negligible). <code>if (...) stop(...)</code> and
